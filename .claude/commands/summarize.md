@@ -30,15 +30,15 @@ This is the entire book in one paragraph. SPOIL THE ENDING.]
 
 ## Chapter Summaries
 
-### Chapter 1
+### ch.1 — [the chapter's own heading]
 [2-4 sentences. What happens, why it matters, what changes.]
 
-### Chapter 2
+### ch.2 — [the chapter's own heading]
 [2-4 sentences.]
 
 ...
 
-### Chapter [N] (Final)
+### ch.[N] — [heading] (Final)
 [2-4 sentences. How the story resolves. Do not hedge or tease — state the ending plainly.]
 
 ## Character Summary
@@ -53,6 +53,9 @@ This is the entire book in one paragraph. SPOIL THE ENDING.]
 
 - Lean on scene_index.md heavily if it exists — only read chapter files to fill gaps
 - Summaries are factual and plot-focused, not literary analysis
+- Number the summaries by chapter file (ch.N) and give each chapter's own heading beside it, taken from the Heading field in scene_index.md
+- Summarise this manuscript only. If you know the book, do not add events, names or an ending from memory of it or of another edition
+- Use the canonical character names from the Quick Character Reference
 - Include every major plot turn, reveal, and resolution
 - Do NOT omit the ending or any late-game twists — this document exists to spoil
 - Keep each chapter summary to 2-4 sentences max; the full document should be readable in 5 minutes

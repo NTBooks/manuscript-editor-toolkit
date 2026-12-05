@@ -18,7 +18,9 @@ Before reading any chapters, grep across `chapters/` for temporal keywords to bu
 - Ages: grep for character names near "old," "age," "birthday," "born," "grade," "graduated"
 - Seasons: "snow," "winter," "summer," "spring," "fall," "autumn," "cold," "heat"
 
-Compile the grep results with chapter and line numbers. This gives you temporal data without reading full chapters.
+Compile the grep results with chapter and line numbers, taking the chapter from the file each match is in (`chapters/chapter11.md` is ch.11) and keeping the matched text exactly. This gives you temporal data without reading full chapters.
+
+For a long book, work through the grep results a few chapters at a time and write the markers to a scratch list as you go, rather than holding the whole book's matches in view at once.
 
 ### 3. Targeted reads for ambiguities
 
@@ -48,14 +50,21 @@ Save to `chronology_check.md`:
 ```markdown
 # Chronology Audit
 
+## Chapter Numbering
+[Copy from scene_index.md if headings and file numbers differ]
+
 ## Established Timeline
 [Ordered list of key events with chapter references and dates/times]
 
 ## Issues Found
 
 ### [Issue Title]
-**Chapters:** [N, M]
+**Chapters:** [ch.N, ch.M]
 **Contradiction:** [what doesn't match]
+**Evidence:**
+- ch.N, line X: "[exact quote]"
+- ch.M, line Y: "[exact quote]"
+
 **Suggested fix:** [describe the fix editorially — do not write prose]
 
 ### [Next issue...]
@@ -70,6 +79,8 @@ Save to `chronology_check.md`:
 ### 6. Be conservative
 
 - Only flag clear contradictions, not style choices
+- An issue needs two quotes that cannot both be true. Before saving, grep each quote in the chapter file it is cited from; fix or drop anything you cannot find
+- Work only from the manuscript. Do not check the story's dates against what you remember of the book or of another edition (real-world history and geography are fair game)
 - If the timeline is intentionally non-linear, note the structure but don't flag it as an error
 - Distinguish between errors the author should fix and ambiguities that are fine to leave
 

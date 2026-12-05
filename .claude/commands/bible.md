@@ -84,22 +84,50 @@ for (let i = 1; i < chapterBlocks.length; i += 2) {
   });
 }
 
+// One person, one row: map every alias in the Quick Character Reference to its canonical name.
+// Format: - **Canonical name** (also: Other name; Nickname): description
+const alias = new Map();
+for (const m of indexText.matchAll(/^- \*\*(.+?):?\*\*:?\s*(?:\(also:\s*([^)]*)\))?/gm)) {
+  const canon = m[1].trim();
+  alias.set(canon.toLowerCase(), canon);
+  for (const a of (m[2] || '').split(/[;,]/).map(s => s.trim()).filter(Boolean)) alias.set(a.toLowerCase(), canon);
+}
+
+// Split a Characters line on commas and semicolons that are not inside brackets,
+// so "two beggars (unnamed, in the street)" stays one entry.
+function splitNames(s) {
+  const out = [];
+  let depth = 0, cur = '';
+  for (const c of s) {
+    if (c === '(' || c === '[') depth++;
+    else if (c === ')' || c === ']') depth = Math.max(0, depth - 1);
+    if ((c === ',' || c === ';') && depth === 0) { out.push(cur); cur = ''; }
+    else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+
 // Extract unique character names from Characters fields
 const charCounts = {};
 const charFirstAppearance = {};
 const charLastAppearance = {};
 const charLocations = {};
+const charChapters = {};
 
 for (const ch of chapters) {
-  const names = ch.characters
-    .split(/[;,]/)
-    .map(s => s.replace(/\(.*?\)/g, '').trim())
+  const names = splitNames(ch.characters)
+    .map(s => s.replace(/\([^)]*\)?/g, '').replace(/^\s*and\s+/i, '').trim())
     .filter(s => s.length > 0 && !s.match(/^(and|plus|others|various|crowd|background)$/i));
 
-  for (let name of names) {
-    name = name.replace(/^\s*(the|a|an)\s+/i, '').trim();
-    const cleaned = name.split(/\s+/).filter(w => /^[A-Z]/.test(w)).join(' ');
-    if (!cleaned || cleaned.length < 2) continue;
+  const seen = new Set();
+  for (const name of names) {
+    // Keep the name as the index wrote it ("the creature" is a name too), merged through the alias list.
+    const bare = name.replace(/^\s*(the|a|an)\s+/i, '').trim();
+    const cleaned = alias.get(name.toLowerCase()) || alias.get(bare.toLowerCase()) || name;
+    if (!cleaned || cleaned.length < 2 || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    (charChapters[cleaned] = charChapters[cleaned] || []).push(ch.num);
 
     if (!charCounts[cleaned]) {
       charCounts[cleaned] = 0;
@@ -136,11 +164,9 @@ for (const [name, count] of sortedChars) {
   const first = charFirstAppearance[name];
   const last = charLastAppearance[name];
   const parts = new Set();
-  for (const ch of chapters) {
-    if (ch.characters.includes(name.split(' ')[0])) {
-      const part = getPart(ch.num);
-      if (part) parts.add(part);
-    }
+  for (const num of charChapters[name]) {
+    const part = getPart(num);
+    if (part) parts.add(part);
   }
   const partsStr = parts.size > 0 ? [...parts].join(', ') : '—';
   out += `| ${name} | ${count} | Ch ${first} | Ch ${last} | ${partsStr} |\n`;
@@ -199,6 +225,8 @@ Run: `node bible_extract.mjs`
 
 Save the script's stdout output — it becomes the appearance matrix and location catalog sections of the bible.
 
+Read the matrix before going on. If one person still has two rows (a first name and a full name, a title and a name, two spellings), the scene index is inconsistent: fix the Characters lines and the "also" list in `scene_index.md`, then run the script again. Do not patch the table by hand, and do not carry a split person into the profiles.
+
 ### 3. Classify characters
 
 From the script output and scene_index.md, classify every character. Detect narrators/POV characters dynamically from scene_index.md (look for narrator/POV fields, or identify the character whose interiority is shown in each chapter). Then classify:
@@ -217,7 +245,11 @@ Run targeted greps across `chapters/` for each **narrator/POV and major** charac
 - **Relationships:** `[Name]` near "wife," "husband," "married," "daughter," "son," "brother," "sister," "mother," "father," "friend," "partner," "ex"
 - **Occupation:** `[Name]` near "work," "job," "firm," "company," common occupation words
 
-Record chapter and line number for every detail found. Do NOT read full chapters — grep results plus scene_index summaries are sufficient.
+Grep for every name in the character's "also" list, not just the canonical one.
+
+Record chapter and line number for every detail found, taking the chapter number from the file the match is in (`chapters/chapter11.md` is ch.11, whatever its heading says). Do NOT read full chapters — grep results plus scene_index summaries are sufficient.
+
+Record only what the matched text says. If the manuscript never states a detail (an age, a surname, an eye colour), the profile says "not stated". Nothing comes from memory of the book, another edition, or an adaptation.
 
 For **supporting and minor** characters, grep only their name and record what the scene_index says about them. Skip the detailed physical grep.
 
@@ -288,6 +320,9 @@ Combine everything into `story_bible.md`:
 ```markdown
 # Story Bible
 
+## Chapter Numbering
+[Copy the Chapter Numbering table or line from scene_index.md, so every ch.N in this document can be found in the book]
+
 ## Overview
 [2-3 sentences: genre, structure, core conflict, narrators/protagonist]
 
@@ -328,11 +363,22 @@ Combine everything into `story_bible.md`:
 
 ## Notes
 - Generated from scene_index.md and targeted greps. No full chapter reads.
-- Physical descriptions are cited with chapter numbers for verification.
+- Chapter citations are file numbers (ch.N); see Chapter Numbering above for the book's own headings.
+- Physical descriptions are cited with chapter numbers for verification. "Not stated" means the manuscript does not say.
 - Knowledge matrix reflects what's explicitly stated, not implied.
 ```
 
-### 10. Clean up
+### 10. Check the bible before finishing
+
+Fix anything this turns up, then go on:
+
+- **One person, one entry.** No character has two profiles, two matrix rows, or a profile under one name and a mention under another.
+- **Citations.** Pick every chapter citation attached to a physical or biographical detail and grep the quoted or described detail in that chapter file. Correct the number or remove the detail.
+- **Tables.** Every row has the same number of cells as its header, and no cell contains an unclosed bracket.
+- **Complete.** No entry stops mid-sentence. If you are running long, shorten the minor entries rather than cutting one off.
+- **Nothing from outside.** Every fact traces to scene_index.md or a grep match.
+
+### 11. Clean up
 
 Delete `bible_data.json` and `bible_extract.mjs` after the report is assembled.
 

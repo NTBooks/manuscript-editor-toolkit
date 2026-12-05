@@ -14,6 +14,10 @@ chronology_check.md
 continuity_check.md
 style_check.md
 head_hopping_check.md
+overused_words.md
+overused_uses.md
+overused_verdicts.txt
+proofing_check.md
 manuscript.md
 query_letter.md
 /synopsis.md
@@ -26,6 +30,9 @@ pacing_metrics.mjs
 bible_extract.mjs
 recombine.mjs
 wordcount.mjs
+overused_extract.mjs
+overused_tally.mjs
+proofread.mjs
 
 # Proposals
 proposals/

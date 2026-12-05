@@ -1,6 +1,6 @@
 # Manuscript Editor Toolkit
 
-A set of 15 Claude Code slash commands that turn Claude into a professional manuscript editor. Claude analyzes, advises, and organizes — it never writes prose for you. The author writes; Claude edits.
+A set of 17 Claude Code slash commands that turn Claude into a professional manuscript editor. Claude analyzes, advises, and organizes — it never writes prose for you. The author writes; Claude edits.
 
 > **Every word of prose is written by the human author.** This toolkit uses AI strictly as an editorial and organizational tool — never as a ghostwriter. The system is designed at every level to prevent AI from generating narrative text. See the full [AI Use Disclosure & Ethics](#ai-use-disclosure--ethics) section below.
 
@@ -46,6 +46,8 @@ You can start with a rough first draft or a polished fifth — the commands work
 | `/chronology` | Audit timeline consistency |
 | `/continuity` | Audit character/object/setting consistency |
 | `/head-hopping` | Detect POV violations |
+| `/overused` | Hunt overused words (really, just, but, though…) and sort each use into doing work / could go |
+| `/proofread` | Mechanical proofing check: doubled words, quote marks, spelling and hyphenation variants, name typos |
 | `/pacing` | Analyze pacing, beat structure, tension arcs, scene types |
 | `/bible` | Generate character/world bible with profiles, knowledge matrix |
 | `/synopsis` | Generate chapter-by-chapter analytical study synopsis with beats index |
@@ -122,7 +124,7 @@ Any markdown editor works — [Typora](https://typora.io/), [iA Writer](https://
 
 ### Node.js Requirement
 
-Several commands (`/split`, `/wordcount`, `/recombine`, `/pacing`, `/bible`) run Node.js scripts for mechanical work like splitting files and counting words. Install [Node.js](https://nodejs.org/) v18 or later if you don't already have it. You can check with:
+Several commands (`/split`, `/wordcount`, `/recombine`, `/pacing`, `/bible`, `/overused`, `/proofread`) run Node.js scripts for mechanical work like splitting files and counting words. Install [Node.js](https://nodejs.org/) v18 or later if you don't already have it. You can check with:
 
 ```
 node --version
@@ -258,6 +260,8 @@ your-novel-project/
 ├── chronology_check.md      # Generated timeline audit (gitignored)
 ├── continuity_check.md      # Generated continuity audit (gitignored)
 ├── style_check.md           # Generated style audit (gitignored)
+├── overused_words.md        # Generated overused-words report (gitignored)
+├── proofing_check.md        # Generated proofing report (gitignored)
 ├── book_summary.md          # Generated plot summary (gitignored)
 ├── synopsis.md              # Generated study synopsis (gitignored)
 └── beats_index.md           # Generated narrative beats map (gitignored)

@@ -38,11 +38,15 @@ Required. If it doesn't exist, tell the user to run `/scene-guide` first. Use it
 Run targeted greps across `chapters/` before reading any files:
 
 - **Character descriptions:** grep for character names near physical descriptors ("hair," "eyes," "tall," "short," "scar," etc.)
-- **Names/nicknames:** grep for each character name and its variants to find inconsistent spelling
+- **Names/nicknames:** grep for each character name and its variants (the "also" list in the Quick Character Reference) to find inconsistent spelling. Treat every name on one person's list as the same person: a detail given under a nickname in one chapter and the full name in another is one character's record
 - **Vehicles:** grep for car makes, models, colors
 - **Money:** grep for dollar amounts, "paid," "cost," "owed," "borrowed"
 - **Locations:** grep for place names and addresses
 - **Ages:** grep for character names near "old," "age," numbers
+
+Take the chapter number from the file each match is in (`chapters/chapter11.md` is ch.11) and keep the matched text exactly. For a long book, go a category at a time and write what you find to the Character Tracker as you go.
+
+If `story_bible.md` exists, use it as a list of what to check, not as the truth: it was built from the same manuscript and can carry the same slips.
 
 ### 3. Targeted reads only for conflicts
 
@@ -55,6 +59,9 @@ Write to `continuity_check.md`:
 ```markdown
 # Continuity Audit
 
+## Chapter Numbering
+[Copy from scene_index.md if headings and file numbers differ]
+
 ## Character Tracker
 ### [Character Name]
 - [Detail]: [value] (ch.N, line X)
@@ -64,8 +71,12 @@ Write to `continuity_check.md`:
 
 ### [Issue Title]
 **Type:** character / object / setting / logic
-**Chapters:** [N, M]
-**Conflict:** [what doesn't match, with quotes from grep results]
+**Chapters:** [ch.N, ch.M]
+**Conflict:** [what doesn't match]
+**Evidence:**
+- ch.N, line X: "[exact quote]"
+- ch.M, line Y: "[exact quote]"
+
 **Severity:** minor / major
 **Suggested fix:** [which version to keep and why — do not write replacement prose]
 
@@ -76,6 +87,9 @@ Write to `continuity_check.md`:
 ## Guidelines
 
 - Grep results are your primary evidence. Only read chapter text to disambiguate.
+- An issue needs two quotes that cannot both be true. Before saving, grep each quote in the chapter file it is cited from; fix or drop anything you cannot find
+- Work only from the manuscript. A detail that differs from another edition or an adaptation you remember is not a conflict
+- A detail that changes because the story changes it (a haircut, a move, a character growing up) is not a conflict
 - Minor inconsistencies deserve a note, not an alarm
 - If an inconsistency might be intentional (unreliable narrator, character lying), note it but don't assume it's an error
 - Suggested fixes describe the editorial change, not the new prose

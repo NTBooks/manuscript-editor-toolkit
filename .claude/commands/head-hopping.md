@@ -41,6 +41,8 @@ For each chapter, identify the POV character, then grep for non-POV character na
 **Internal sensation near non-POV names:**
 - grep for non-POV names near: "heart," "stomach," "spine," "pulse," "breath," "chill," "flush," "nausea"
 
+**Pronouns.** Most slips do not use the name. In each chapter, also grep for pronoun + interiority verb: `\b(he|she|they) (felt|thought|wondered|knew|realized|realised|hoped|feared|wished|believed|remembered|sensed|decided)\b`. In a first-person chapter every match is about someone other than the narrator, so check them all. In a close-third chapter, check the matches whose pronoun cannot be the POV character, and read the line for the rest.
+
 **Behind-the-back actions:**
 - grep for "behind him," "behind her," "without [POV name] noticing," "unbeknownst"
 
@@ -50,6 +52,8 @@ For each grep match, read only the surrounding 3-5 lines (use offset/limit) to c
 - Is this actually head-hopping, or is it the POV character's inference? ("She seemed angry" = fine. "She was angry" = head-hop.)
 - Is there a dialog tag or attribution that makes it reported speech?
 - Is this within a scene break where POV legitimately shifts?
+
+Take the chapter number from the file the match is in (`chapters/chapter11.md` is ch.11) and copy the violating text exactly from that line.
 
 ### 5. Generate the report
 
@@ -63,13 +67,13 @@ Save to `head_hopping_check.md`:
 
 ## Issues Found
 
-### Chapter N, line X
+### ch.N, line X
 **POV character:** [name]
-**Violation:** "[quoted text]"
+**Violation:** "[exact quoted text]"
 **Problem:** Narration accesses [non-POV character]'s [thoughts/feelings/unseen action]
 **Severity:** clear violation / borderline (could be inference)
 
-### Chapter M, line Y
+### ch.M, line Y
 ...
 
 ## Borderline Cases
@@ -81,6 +85,7 @@ Save to `head_hopping_check.md`:
 
 ### 6. Guidelines
 
+- Before saving, grep each quoted violation in the chapter file it is cited from. Fix or drop anything you cannot find.
 - Borderline cases are common and often intentional. Flag them gently, don't alarm.
 - "She looked angry" is observation. "She was angry" is head-hopping. The line between these is the whole job of this audit.
 - First-person narrators get more leeway for confident assertions about others ("I could tell she was furious") since that's characterization of the narrator, not a POV break.
