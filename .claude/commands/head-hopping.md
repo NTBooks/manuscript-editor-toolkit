@@ -31,6 +31,8 @@ Read `scene_index.md` to identify:
 
 If scene_index.md doesn't note POV, tell the user to update it or run `/scene-guide` with POV tracking.
 
+**Read `book_state.md` first** (see "Book State" in CLAUDE.md). Its Narration table is the POV map for this audit, including nested narrators: when one character relays another's story, the inner narrator's thoughts are legitimately on the page, and that is not head-hopping. If `book_state.md` does not exist, run `/scene-guide` again to build it; an index made before it existed will not have one.
+
 ### 3. Grep for interiority markers in non-POV characters
 
 For each chapter, identify the POV character, then grep for non-POV character names appearing near interiority language:

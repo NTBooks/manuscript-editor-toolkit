@@ -23,7 +23,7 @@ This toolkit is for **revision, not creation**. You need an existing draft — c
 
 | Stage | What you're doing | Useful commands |
 |-------|-------------------|-----------------|
-| **Developmental edit** | Big-picture structure, pacing, arc | `/pacing`, `/synopsis`, `/summarize`, `/bible`, `/propose` |
+| **Developmental edit** | Big-picture structure, pacing, arc | `/pacing`, `/synopsis`, `/summarize`, `/bible`, `/arcs`, `/threads`, `/world-rules`, `/story-map`, `/story-order`, `/propose` |
 | **Continuity pass** | Catching contradictions and timeline errors | `/continuity`, `/chronology`, `/scene-guide` |
 | **Line edit prep** | Style consistency, POV discipline, word-level cleanup | `/style-check`, `/head-hopping`, `/find` |
 | **Pre-submission** | Preparing query materials, final word counts | `/query-letter`, `/wordcount`, `/recombine` |
@@ -51,6 +51,12 @@ You can start with a rough first draft or a polished fifth — the commands work
 | `/pacing` | Analyze pacing, beat structure, tension arcs, scene types |
 | `/bible` | Generate character/world bible with profiles, knowledge matrix |
 | `/synopsis` | Generate chapter-by-chapter analytical study synopsis with beats index |
+| `/arcs` | Trace each main character's fortunes chapter by chapter and describe the arc |
+| `/threads` | Track setups and payoffs; list dropped threads and possible plot holes |
+| `/world-rules` | Set out the rules the plot depends on and where the story strains them |
+| `/story-map` | List every place visited, the route stop by stop, and each character's journey |
+| `/story-order` | List the chapters in the order their events happen |
+| `/sentence-habits` | Count sentence openers, runs of the same opening, and stock constructions (script-based) |
 
 ## Prerequisites
 
@@ -79,7 +85,7 @@ The recommended workflow:
 
 1. **Place your manuscript** as `novel.md` in the project root
 2. **`/split`** — splits into individual chapter files in `chapters/`
-3. **`/scene-guide`** — generates `scene_index.md` (used by most other commands)
+3. **`/scene-guide`** — generates `scene_index.md` (used by most other commands) and `book_state.md` (who narrates each chapter, every name a character goes by, and what has lastingly changed, carried between batches so later commands file details under the right person)
 4. **`/style-check`** or **`/wordcount`** — quick first passes
 5. Use any other command as needed
 
@@ -124,7 +130,7 @@ Any markdown editor works — [Typora](https://typora.io/), [iA Writer](https://
 
 ### Node.js Requirement
 
-Several commands (`/split`, `/wordcount`, `/recombine`, `/pacing`, `/bible`, `/overused`, `/proofread`) run Node.js scripts for mechanical work like splitting files and counting words. Install [Node.js](https://nodejs.org/) v18 or later if you don't already have it. You can check with:
+Several commands (`/split`, `/wordcount`, `/recombine`, `/pacing`, `/bible`, `/overused`, `/proofread`, `/sentence-habits`) run Node.js scripts for mechanical work like splitting files and counting words. Install [Node.js](https://nodejs.org/) v18 or later if you don't already have it. You can check with:
 
 ```
 node --version
@@ -216,6 +222,11 @@ These prohibitions are hard-coded into the system's foundational instructions (`
 3. **Never edit chapter files or the manuscript directly.** All editorial output goes to separate proposal files. The manuscript is untouched by AI.
 4. **When proposing changes, describe WHAT should change and WHY — not what the new words should be.** The AI operates like a traditional editor writing margin notes, not a co-writer.
 
+5. **Never invent.** Every report passes a book scan before the author sees it: any name or term the manuscript never prints is reworded in the book's own terms or removed.
+6. **Never mix books.** One project folder is one book. Reports, working files and subagents for one manuscript are never used for another.
+
+The toolkit is retrieval over your manuscript, and its worth is accuracy: every statement in a report should be checkable in your own text. It is not generative writing.
+
 ### In Practice
 
 | Task | Who Does It | AI Role |
@@ -254,6 +265,7 @@ your-novel-project/
 ├── style_guide.md           # Your style preferences (committed)
 ├── novel.md                 # Your manuscript (gitignored)
 ├── scene_index.md           # Generated scene index (gitignored)
+├── book_state.md            # Generated running record of narrators, cast and state changes (gitignored)
 ├── story_bible.md           # Generated character bible (gitignored)
 ├── wordcount_report.md      # Generated word count (gitignored)
 ├── pacing_report.md         # Generated pacing analysis (gitignored)
@@ -264,6 +276,12 @@ your-novel-project/
 ├── proofing_check.md        # Generated proofing report (gitignored)
 ├── book_summary.md          # Generated plot summary (gitignored)
 ├── synopsis.md              # Generated study synopsis (gitignored)
+├── character_arcs.md        # Generated character arcs (gitignored)
+├── plot_threads.md          # Generated setups, payoffs and plot holes (gitignored)
+├── world_rules.md           # Generated rules of the world (gitignored)
+├── story_map.md             # Generated places, route and journeys (gitignored)
+├── story_order.md           # Generated chapters in story order (gitignored)
+├── sentence_habits.md       # Generated sentence habits report (gitignored)
 └── beats_index.md           # Generated narrative beats map (gitignored)
 ```
 

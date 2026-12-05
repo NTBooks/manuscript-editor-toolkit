@@ -249,6 +249,8 @@ Grep for every name in the character's "also" list, not just the canonical one.
 
 Record chapter and line number for every detail found, taking the chapter number from the file the match is in (`chapters/chapter11.md` is ch.11, whatever its heading says). Do NOT read full chapters — grep results plus scene_index summaries are sufficient.
 
+Never complete a name: a character the book calls only by a given name has no surname in the bible, and one known only by a surname or a title has no first name. Leave a field out of a profile when the manuscript does not state it, apart from the few a reader would look for (age, appearance), which say "not stated"; a profile that is mostly "not stated" lines is noise. Run the book scan (see "Book Scan" in CLAUDE.md) on the finished bible before reporting.
+
 Record only what the matched text says. If the manuscript never states a detail (an age, a surname, an eye colour), the profile says "not stated". Nothing comes from memory of the book, another edition, or an adaptation.
 
 For **supporting and minor** characters, grep only their name and record what the scene_index says about them. Skip the detailed physical grep.
@@ -272,6 +274,13 @@ For each **narrator/POV** character, compile:
 ```
 
 For **major** characters, use the same template but shorter. For **supporting/minor**, use a single-line entry.
+
+**Read `book_state.md` before writing any profile.** It tells you who narrates each chapter, every name a person goes by, and what has lastingly happened to them. Then:
+
+- **File each detail under the person it is about.** A grep match in a first-person chapter is about that chapter's narrator when it says "I" or "my"; "my father" is the narrator's father, by name. A detail does not belong to someone just because their name is on the same line.
+- **Sanity-check against the state.** If a detail contradicts what the book state shows about the character (a young child with a university career, a dead character acting later), it has been filed under the wrong name. Find whose it is, or leave it out.
+- **Arc ends where the book leaves them.** Look the character up in the State changes log: a death, departure or marriage is often recorded in a chapter they are not listed in. Being named in a chapter's Characters line is not an event; say what they do there or do not mention that chapter.
+- **No working language.** Never write "the scene index notes", "the supplied material" or "not applicable because". State the thing and cite the chapter, or write "Not stated". Leave out a relationship line you have nothing to say about.
 
 ### 6. Build the knowledge matrix (multi-POV only)
 
@@ -377,6 +386,9 @@ Fix anything this turns up, then go on:
 - **Tables.** Every row has the same number of cells as its header, and no cell contains an unclosed bracket.
 - **Complete.** No entry stops mid-sentence. If you are running long, shorten the minor entries rather than cutting one off.
 - **Nothing from outside.** Every fact traces to scene_index.md or a grep match.
+- **Right person.** For each profile, read the details back against `book_state.md`: nothing a dead character does after their death, nothing that belongs to the narrator filed under someone the narrator mentions, and every arc ends with the last State change that names the character.
+- **No working language.** grep the bible for "scene index", "supplied", "not applicable" and "the record"; rewrite or remove every hit.
+- **Whole cast.** Every name in the Quick Character Reference has a profile or a line. Count them.
 
 ### 11. Clean up
 

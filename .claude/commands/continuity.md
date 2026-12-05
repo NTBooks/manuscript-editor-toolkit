@@ -33,6 +33,12 @@ Audit the manuscript for continuity errors across chapters: character details, o
 
 Required. If it doesn't exist, tell the user to run `/scene-guide` first. Use it to identify which chapters share characters, locations, and objects.
 
+### 1a. Load the book state
+
+**Read `book_state.md` first** (see "Book State" in CLAUDE.md). Its Cast table gives every name a person goes by, so a detail under a nickname and one under the full name are compared as one person's record. Its State changes log is itself a list of things to check: nobody acts after their death, nobody holds an object after it was destroyed or given away, nobody knows a secret before the chapter where they learn it. Its Narration table says who "I" is in each chapter, so a first-person detail is filed under the right name before it is compared. If `book_state.md` does not exist, run `/scene-guide` again to build it; an index made before it existed will not have one.
+
+When a grep match needs context, read the scene index Summary of the chapter before it and the chapter after it before deciding it is a conflict: many apparent contradictions are a change the book made on purpose in between.
+
 ### 2. Grep by category
 
 Run targeted greps across `chapters/` before reading any files:

@@ -8,6 +8,8 @@ Audit the manuscript's timeline for consistency. Look for contradictions in date
 
 **Start with `scene_index.md`** (required). If it doesn't exist, tell the user to run `/scene-guide` first. The scene index gives you the event sequence without reading any chapter files.
 
+**Read `book_state.md` first** (see "Book State" in CLAUDE.md). The Narration table matters most here: in a framed or nested story the order events are told in is not the order they happened in, and a marker like "three years ago" counts back from the narrator's present, not the chapter's. The State changes log gives fixed points (a death, a marriage, a journey) that every other marker has to fit around. If `book_state.md` does not exist, run `/scene-guide` again to build it; an index made before it existed will not have one.
+
 ### 2. Grep for temporal markers
 
 Before reading any chapters, grep across `chapters/` for temporal keywords to build a raw timeline:

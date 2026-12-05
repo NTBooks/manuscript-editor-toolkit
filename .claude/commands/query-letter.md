@@ -2,6 +2,10 @@
 
 Generate a professional query letter and synopsis for literary agent submissions.
 
+**Start the output file with this notice, as a blockquote, before anything else:**
+
+> For your information only. Most agents and editors do not want generative AI used in submission materials, and many ask you to declare it. Use this to see how your book reads from the outside and what a submission needs to cover, then write your own.
+
 ## Steps
 
 ### 1. Gather manuscript information

@@ -9,6 +9,12 @@ Generate a chapter-by-chapter plot summary of the entire manuscript. This is the
 - If `scene_index.md` exists, use it as a starting framework (saves significant work)
 - If `chapters/` exists, use chapter files. Otherwise, tell the user to run `/split` first.
 
+**Read `book_state.md` first** (see "Book State" in CLAUDE.md). Use the State changes log to keep each chapter's summary consistent with what came before it, and the Narration table to say whose account a chapter is. If `book_state.md` does not exist, run `/scene-guide` again to build it; an index made before it existed will not have one.
+
+When you do read a chapter file, read the scene index Summary of the chapter before it (the recap) and the one after it (the look ahead) first. A summary should say what the chapter changes and what it sets up, and you cannot see either from the chapter alone.
+
+Name objects and people exactly as the chapter does (whose portrait, whose letter). If the scene index and the chapter file disagree, the chapter file is right.
+
 ### 2. Build the summary
 
 **If scene_index.md exists:**

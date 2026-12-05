@@ -2,6 +2,10 @@
 
 Generate a chapter-by-chapter analytical study synopsis — a document that understands narrative weight, giving turning points full analysis and connective chapters brief treatment.
 
+**Start the output file with this notice, as a blockquote, before anything else:**
+
+> For your information only. Most agents and editors do not want generative AI used in submission materials, and many ask you to declare it. Use this to see how your book reads from the outside and what a submission needs to cover, then write your own.
+
 ## Prerequisites
 
 - `scene_index.md` must exist (run `/scene-guide` first)

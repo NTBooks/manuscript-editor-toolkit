@@ -6,6 +6,7 @@ chapters/
 
 # Generated reports
 scene_index.md
+book_state.md
 book_summary.md
 story_bible.md
 wordcount_report.md
@@ -22,6 +23,13 @@ manuscript.md
 query_letter.md
 /synopsis.md
 /beats_index.md
+character_arcs.md
+plot_threads.md
+world_rules.md
+story_map.md
+story_order.md
+novel_in_order.md
+sentence_habits.md
 
 # Generated data and temp scripts
 *_data.json
@@ -33,6 +41,7 @@ wordcount.mjs
 overused_extract.mjs
 overused_tally.mjs
 proofread.mjs
+sentence_habits.mjs
 
 # Proposals
 proposals/

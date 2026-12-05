@@ -157,9 +157,23 @@ The regex must NOT match part headers. If both patterns use markdown headings, m
 node split_chapters.mjs
 ```
 
-### 6. Verify and report
+### 6. Verify that no word was dropped
+
+The split must lose nothing. Compare the word count of the source with the total of the chapter files:
+
+```bash
+wc -w novel.md        # or novel.txt, whichever was the source
+cat chapters/* | wc -w
+```
+
+The two numbers must match, give or take the heading lines the script rewrites. If the chapters total is lower, something was left out: usually text before the first chapter heading (title page, dedication, epigraph), a part heading, or text after the last chapter. Fix the script so that text goes into a chapter file (front matter with the first chapter, a part heading at the top of the chapter it introduces, end matter with the last chapter) and run it again. Do not go on with a split that is short.
+
+**A title page is not chapter 1.** Text before the first chapter heading that is short (under about 150 words) and is not itself a prologue, preface, letter or part opening goes at the top of the first chapter's file, above its heading. It does not get a chapter file of its own, because every later command would then count the title page as chapter 1 and every chapter number would be one too high.
+
+### 6a. Report
 
 List the files created in `chapters/` and report:
+- The word count of the source and of the chapter files, and that they match
 - How many chapters were extracted
 - Which source file was used
 - The heading pattern that was detected
